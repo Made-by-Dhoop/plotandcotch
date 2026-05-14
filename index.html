@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plot & Cotch — Coming Soon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #fff;
+    --fg: #0a0a0a;
+    --mid: #888;
+    --border: #d8d8d8;
+    --btn-bg: #0a0a0a;
+    --btn-fg: #fff;
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'DM Mono', monospace;
+    transition: background 0.9s ease, color 0.9s ease;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Main */
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 24px;
+  }
+
+  .wordmark {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 18vw, 180px);
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    text-align: center;
+    color: var(--fg);
+    user-select: none;
+  }
+
+  .tagline {
+    margin-top: 24px;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-align: center;
+    transition: color 0.9s ease;
+  }
+
+  .drop-label {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-align: center;
+    margin-bottom: 28px;
+    transition: color 0.9s ease;
+  }
+
+  /* Form */
+  .form-wrap {
+    width: 100%;
+    max-width: 380px;
+  }
+
+  .input-row {
+    display: flex;
+    border: 1px solid var(--fg);
+    transition: border-color 0.9s ease;
+  }
+
+  .input-row input[type="email"] {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 14px 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    background: transparent;
+    color: var(--fg);
+    min-width: 0;
+    transition: color 0.9s ease, background 0.9s ease;
+  }
+
+  .input-row input[type="email"]::placeholder {
+    color: var(--mid);
+  }
+
+  .input-row button {
+    border: none;
+    border-left: 1px solid var(--fg);
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 14px 18px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.9s ease, color 0.9s ease, border-color 0.9s ease;
+  }
+
+  .input-row button:hover {
+    opacity: 0.75;
+  }
+
+  .success-msg {
+    display: none;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg);
+    padding: 14px 0;
+    transition: color 0.9s ease;
+  }
+
+  .privacy-note {
+    margin-top: 14px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--mid);
+    text-align: center;
+    transition: color 0.9s ease;
+  }
+
+  /* Grain overlay */
+  #grain {
+    position: fixed;
+    inset: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.35;
+    mix-blend-mode: overlay;
+  }
+
+  /* Tilt wrapper */
+  .tilt-wrap {
+    perspective: 800px;
+    cursor: default;
+  }
+  .wordmark {
+    transform-style: preserve-3d;
+    transition: transform 0.12s ease-out, color 0.9s ease;
+  }
+
+  /* Footer */
+  footer {
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--fg);
+    text-transform: uppercase;
+    transition: color 0.9s ease;
+  }
+
+  footer a {
+    color: var(--fg);
+    text-decoration: none;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+  }
+  footer a:hover { opacity: 1; }
+  footer span { opacity: 0.5; }
+</style>
+</head>
+<body>
+
+<canvas id="grain"></canvas>
+
+<main>
+  <div class="tilt-wrap" id="tilt-wrap">
+    <h1 class="wordmark" id="wordmark">Plot<br>&amp; Cotch</h1>
+  </div>
+  <p class="tagline">Something's in the works</p>
+
+  <p class="drop-label" style="margin-top:48px;">Get early access to Drop 01</p>
+
+  <div class="form-wrap">
+    <div class="input-row" id="form-row">
+      <input type="email" id="email-input" placeholder="your@email.com" autocomplete="email" />
+      <button type="button" onclick="handleSubmit()">Notify me</button>
+    </div>
+    <p class="success-msg" id="success-msg">✓ &nbsp; You're on the list</p>
+    <p class="privacy-note">No spam. Just the drop.</p>
+  </div>
+</main>
+
+<footer>
+  <span>© 2025 Plot &amp; Cotch</span>
+  <a href="mailto:hello@plotandcotch.com">hello@plotandcotch.com</a>
+</footer>
+
+<script>
+// Grain
+const canvas = document.getElementById('grain');
+const ctx = canvas.getContext('2d');
+let gw, gh;
+function resizeGrain() {
+  gw = canvas.width = window.innerWidth;
+  gh = canvas.height = window.innerHeight;
+}
+resizeGrain();
+window.addEventListener('resize', resizeGrain);
+
+function drawGrain() {
+  const img = ctx.createImageData(gw, gh);
+  const d = img.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const v = Math.random() * 255 | 0;
+    d[i] = d[i+1] = d[i+2] = v;
+    d[i+3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  requestAnimationFrame(drawGrain);
+}
+drawGrain();
+
+// Mouse tilt
+const wrap = document.getElementById('tilt-wrap');
+const wm = document.getElementById('wordmark');
+document.addEventListener('mousemove', (e) => {
+  const cx = window.innerWidth / 2;
+  const cy = window.innerHeight / 2;
+  const dx = (e.clientX - cx) / cx;
+  const dy = (e.clientY - cy) / cy;
+  const rotX = dy * -10;
+  const rotY = dx * 12;
+  wm.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+});
+document.addEventListener('mouseleave', () => {
+  wm.style.transform = 'rotateX(0deg) rotateY(0deg)';
+});
+
+// Colour contrast flip
+const themes = [
+  { bg: '#ffffff', fg: '#0a0a0a', mid: '#888', btnBg: '#0a0a0a', btnFg: '#ffffff' },
+  { bg: '#0a0a0a', fg: '#ffffff', mid: '#666', btnBg: '#ffffff', btnFg: '#0a0a0a' },
+];
+let current = 0;
+
+function applyTheme(t) {
+  const r = document.documentElement.style;
+  r.setProperty('--bg', t.bg);
+  r.setProperty('--fg', t.fg);
+  r.setProperty('--mid', t.mid);
+  r.setProperty('--btn-bg', t.btnBg);
+  r.setProperty('--btn-fg', t.btnFg);
+}
+
+setInterval(() => {
+  current = (current + 1) % themes.length;
+  applyTheme(themes[current]);
+}, 10000);
+
+// Email capture
+function handleSubmit() {
+  const input = document.getElementById('email-input');
+  const email = input.value.trim();
+  const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!re.test(email)) {
+    input.style.outline = '2px solid var(--fg)';
+    input.focus();
+    return;
+  }
+
+  input.style.outline = '';
+  console.log('Captured email:', email);
+  document.getElementById('form-row').style.display = 'none';
+  document.getElementById('success-msg').style.display = 'block';
+}
+
+document.getElementById('email-input').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') handleSubmit();
+});
+</script>
+
+</body>
+</html>
